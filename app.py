@@ -407,7 +407,8 @@ def header():
 header()
 st.caption(
     "Interactive explorer for the curated G-quadruplex sequence database. "
-    "Search and filter on the left; everything below reacts live."
+    "Search and filter on the left; everything below reacts live. "
+    "Data version 2026Q4."
 )
 
 mask = pd.Series(True, index=df.index)
@@ -640,4 +641,13 @@ st.caption(
     "score calculations.\n"
     "- We are currently working on consistent naming of chemical modifications, "
     "such as Bromo-G."
+)
+st.markdown("**Version history**")
+st.caption(
+    "- 2026Q4 (December 2026): Tm values re-checked against the cited papers. Values "
+    "outside the G4All conditions (80-120 mM K+, pH 6.0-7.9), not found in the source, "
+    "from FRET on dye-labelled oligonucleotides, with hysteresis, or not from an "
+    "intramolecular G4 were removed; the reason is given in the Note column. Missing "
+    "values added, Final Tm recomputed, duplicate rows removed (3,886 sequences).\n"
+    "- September 2026: first public version (3,896 sequences)."
 )
